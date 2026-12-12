@@ -288,6 +288,21 @@ font-size:2.5rem;
 width:90px;
 }
 }
+    #musicBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10000;
+    background: #5A1823;
+    color: white;
+    border: 1px solid #C7A36A;
+    padding: 14px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #0002;
+}
+</style>
+</head>
 </style>
 </head>
 
@@ -485,7 +500,17 @@ We look forward to celebrating this joyous occasion with your presence.
 <script>
 
 function openInvite(){
-document.getElementById('overlay').style.display='none';
+
+    document.getElementById('overlay').style.display='none';
+
+    const player = document.getElementById('nasheed');
+    const btn = document.getElementById('musicBtn');
+
+    player.play();
+
+    btn.innerHTML="🔊 Nasheed ON";
+
+    isPlaying=true;
 }
 
 function countdown(){
@@ -516,7 +541,23 @@ p.style.left=Math.random()*100 + '%';
 p.style.animationDelay=Math.random()*12 + 's';
 document.getElementById('particles').appendChild(p);
 }
+let isPlaying = false;
 
+function toggleNasheed(){
+
+    const player = document.getElementById('nasheed');
+    const btn = document.getElementById('musicBtn');
+
+    if(!isPlaying){
+        player.play();
+        btn.innerHTML = "🔊 Nasheed ON";
+        isPlaying = true;
+    } else {
+        player.pause();
+        btn.innerHTML = "🕌 Nasheed OFF";
+        isPlaying = false;
+    }
+}
 </script>
 
 </body>
