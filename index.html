@@ -292,7 +292,13 @@ width:90px;
 </head>
 
 <body>
+<audio id="nasheed" loop preload="none">
+  <source src="nasheed.mp3" type="audio/mpeg">
+</audio>
 
+<button id="musicBtn" type="button" onclick="toggleNasheed()">
+  ♪ Play Nasheed
+</button>
 <div class="particles" id="particles"></div>
 
 <div class="lantern l1">🏮</div>
